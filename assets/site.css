@@ -1,0 +1,224 @@
+/* TITANSHIFT website. The palette, type and glass panels are the game's own menus (ui_kit.gd):
+   night glass, Aetherborn cyan, copper. One bold move: the split hero, car and robot either side
+   of a single glowing seam. */
+
+@font-face { font-family: "Barlow Condensed"; font-style: italic; font-weight: 800; font-display: swap;
+  src: url("/assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap;
+  src: url("/assets/fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap;
+  src: url("/assets/fonts/barlow-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("/assets/fonts/Inter.woff2") format("woff2"); }
+
+:root {
+  --night: #050d12;       /* the sky after dusk, and the menus' glass */
+  --glass: #0b1a21;
+  --line: rgba(77, 230, 255, 0.22);
+  --cyan: #4de6ff;        /* Aetherborn light */
+  --copper: #e68f52;
+  --text: #e6f5fc;
+  --muted: #99b3c2;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --ui: "Barlow", "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --measure: 66ch;
+  --pad: clamp(20px, 4vw, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); color: var(--text); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 17px/1.6 var(--body); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--cyan); text-underline-offset: 0.18em; }
+a:hover { color: #a6f2ff; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; }
+p { margin: 0 0 1em; }
+
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 14px; background: var(--cyan);
+  color: var(--night); font: 700 16px var(--ui); }
+.skip:focus { left: 8px; }
+
+/* ---------------------------------------------------------------- top bar */
+.bar { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: 28px;
+  padding: 18px var(--pad); }
+.home .bar { position: absolute; }
+body:not(.home) .bar { position: relative; border-bottom: 1px solid var(--line); background: var(--night); }
+.brand { font: italic 800 28px/1 var(--display); letter-spacing: 0.01em; color: var(--text); text-decoration: none;
+  text-shadow: 0 0 18px rgba(77, 230, 255, 0.35); }
+.bar-nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-left: auto; }
+.bar-nav a { font: 600 16px/1 var(--ui); color: var(--text); text-decoration: none; padding: 6px 0;
+  border-bottom: 2px solid transparent; }
+.bar-nav a:hover { color: #fff; border-color: rgba(77, 230, 255, 0.5); }
+.bar-nav a[aria-current="page"] { border-color: var(--cyan); }
+.bar-nav a[href="/play/"] { color: var(--cyan); }
+
+/* ---------------------------------------------------------------- buttons */
+.btn { display: inline-block; font: 700 19px/1 var(--ui); letter-spacing: 0.02em; text-decoration: none;
+  color: var(--text); padding: 17px 30px 16px; border: 1px solid rgba(77, 230, 255, 0.85);
+  background: rgba(7, 56, 69, 0.86); border-radius: 3px; cursor: pointer; }
+.btn:hover { background: rgba(18, 97, 117, 0.95); color: #fff; }
+.btn-play { box-shadow: 0 0 0 1px rgba(77, 230, 255, 0.25), 0 0 28px rgba(77, 230, 255, 0.28); }
+.btn-ghost { font: 600 16px/1 var(--ui); color: var(--text); background: transparent; padding: 11px 16px;
+  border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+.btn-ghost:hover:not(:disabled) { border-color: var(--cyan); }
+.btn-ghost:disabled { opacity: 0.45; cursor: default; }
+.text-link { font: 600 18px/1 var(--ui); color: var(--text); }
+
+/* ---------------------------------------------------------------- hero: car | seam | robot */
+@property --seam { syntax: "<percentage>"; inherits: true; initial-value: 61%; }
+.hero { position: relative; min-height: min(100vh, 980px); display: flex; align-items: flex-end;
+  overflow: hidden; background: #1c1a22; }
+.hero-art { --seam: 61%; --lean: 17%; position: absolute; inset: 0; animation: shift 1.5s cubic-bezier(0.2, 0.75, 0.1, 1) 0.25s both; }
+@keyframes shift { from { --seam: 76%; } to { --seam: 61%; } }      /* from the car picture's edge: no gap while it moves */
+.hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.art-car { transform: translate(-50%, -25%) scale(1.5); }     /* the flying car up in the sky, clear of the title */
+.art-robot-wrap { position: absolute; inset: 0; clip-path: polygon(var(--seam) 0, 100% 0, 100% 100%, calc(var(--seam) - var(--lean)) 100%); }
+.art-robot-wrap img { transform: translateX(24%); }
+.seam-glow { position: absolute; inset: 0; pointer-events: none;
+  filter: drop-shadow(0 0 4px var(--cyan)) drop-shadow(0 0 16px rgba(77, 230, 255, 0.75)); }
+.seam { position: absolute; inset: 0; background: #c9f8ff;
+  clip-path: polygon(var(--seam) 0, calc(var(--seam) + 3px) 0, calc(var(--seam) - var(--lean) + 3px) 100%, calc(var(--seam) - var(--lean)) 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 13, 18, 0.55) 0%, rgba(5, 13, 18, 0) 22%),
+    linear-gradient(0deg, rgba(5, 13, 18, 0.96) 0%, rgba(5, 13, 18, 0.62) 30%, rgba(5, 13, 18, 0) 58%),
+    linear-gradient(90deg, rgba(5, 13, 18, 0.5) 0%, rgba(5, 13, 18, 0) 48%); }
+.hero-copy { position: relative; z-index: 2; padding: 0 var(--pad) clamp(36px, 7vh, 76px); max-width: 760px; }
+.logo { font: italic 800 clamp(76px, 12.5vw, 188px)/0.84 var(--display); letter-spacing: 0.005em; color: #eefcff;
+  text-shadow: 0 0 26px rgba(77, 230, 255, 0.45), 0 2px 0 rgba(0, 0, 0, 0.35); margin-left: -0.04em; }
+.tagline { font: italic 800 clamp(24px, 2.6vw, 36px)/1.1 var(--display); color: var(--copper); margin: 10px 0 22px;
+  letter-spacing: 0.06em; }
+.pitch { font-size: clamp(17px, 1.35vw, 20px); max-width: 34em; color: var(--text); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 28px 0 14px; }
+.fine { font-size: 15px; color: var(--muted); max-width: 40em; margin: 0; }
+
+/* ---------------------------------------------------------------- content sections */
+.section { padding: clamp(56px, 9vw, 112px) var(--pad); }
+.section + .section { padding-top: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.h2 { font: italic 800 clamp(40px, 4.6vw, 64px)/0.95 var(--display); letter-spacing: 0.005em; margin-bottom: 20px; }
+.h3 { font: 700 23px/1.25 var(--ui); margin-bottom: 10px; }
+.lead { font-size: clamp(18px, 1.4vw, 21px); max-width: var(--measure); color: var(--text); }
+.prose > :where(p, ul, ol, h2, h3) { max-width: var(--measure); }      /* the wrap keeps the page's left edge */
+.prose p, .prose li { color: #cfe3ea; }
+.prose h2 { margin-top: 1.6em; }
+.prose h3 { margin-top: 1.4em; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: 0.4em; }
+.muted { color: var(--muted); }
+
+/* feature rows: picture and words, alternating sides */
+.rows { display: grid; gap: clamp(48px, 7vw, 96px); margin-top: clamp(40px, 6vw, 72px); }
+.row { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.row:nth-child(even) .row-pic { order: 2; }
+.row-pic img { width: 100%; border-radius: 3px; border: 1px solid var(--line); }
+.row-copy p { color: #cfe3ea; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0 0; padding: 0; list-style: none; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; border: 1px solid var(--line); }
+.gallery figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+
+/* facts in two columns: what you need */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 40px; margin-top: 24px; }
+.facts p { color: #cfe3ea; margin: 0; }
+.facts strong { display: block; font: 700 18px/1.3 var(--ui); color: var(--text); margin-bottom: 4px; }
+
+/* controls table */
+.keys { width: 100%; max-width: 860px; border-collapse: collapse; margin: 18px 0 8px; font-size: 16px; }
+.keys th { font: 700 15px/1.3 var(--ui); color: var(--copper); text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.keys td { padding: 9px 12px 9px 0; border-bottom: 1px solid rgba(77, 230, 255, 0.1); vertical-align: top; color: #cfe3ea; }
+.keys td:first-child { color: var(--text); }
+kbd { font: 600 14px/1 var(--ui); color: var(--cyan); padding: 3px 7px 2px; border: 1px solid rgba(77, 230, 255, 0.55);
+  border-radius: 4px; background: rgba(9, 26, 33, 0.9); white-space: nowrap; }
+
+.figure { margin: 24px 0; max-width: 980px; }
+.figure img { border-radius: 3px; border: 1px solid var(--line); }
+.figure figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+
+/* page heads (inner pages) */
+.page-head { padding: clamp(48px, 7vw, 88px) var(--pad) 8px; }
+.page-head + .section { padding-top: clamp(24px, 3vw, 40px); }
+.prose > .h2:first-child { margin-top: 0; }
+.page-head .h1 { font: italic 800 clamp(52px, 7vw, 96px)/0.9 var(--display); margin-bottom: 18px; }
+
+/* updates */
+.log { list-style: none; margin: 24px 0 0; padding: 0; max-width: var(--measure); }
+.log > li { padding: 0 0 28px 22px; border-left: 2px solid var(--line); position: relative; }
+.log > li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--night); border: 2px solid var(--cyan); }
+.log time { font: 700 15px/1.3 var(--ui); color: var(--copper); }
+.log h3 { font: 700 21px/1.3 var(--ui); margin: 4px 0 6px; }
+.log p { color: #cfe3ea; }
+
+/* ---------------------------------------------------------------- ads: labelled, apart from the game */
+.ad { margin: clamp(40px, 6vw, 72px) auto; max-width: 980px; padding: 0 var(--pad); }
+.ad-label { font: 600 13px/1 var(--ui); color: var(--muted); margin: 0 0 6px; }
+
+/* ---------------------------------------------------------------- play page */
+.play-page .foot { margin-top: 0; }
+.play { display: grid; grid-template-columns: minmax(0, 1fr); padding: 24px var(--pad) 56px; }
+.stage { min-width: 0; }
+.frame { position: relative; width: min(100%, calc((100vh - 190px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto;
+  background: #000; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.poster { position: absolute; inset: 0; display: grid; align-items: end; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 13, 18, 0.92) 0%, rgba(5, 13, 18, 0.2) 55%); }
+.poster-copy { position: relative; z-index: 1; padding: clamp(18px, 4vw, 44px); }
+.poster-copy .h2 { margin-bottom: 14px; }
+.poster-copy p { color: #cfe3ea; margin: 14px 0 0; max-width: 38em; }
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; width: min(100%, calc((100vh - 190px) * 16 / 9));
+  margin: 14px auto 0; }
+.under p { margin: 0; font-size: 15px; color: var(--muted); flex: 1 1 320px; }
+.quick { width: min(100%, calc((100vh - 190px) * 16 / 9)); margin: 34px auto 0; }
+.quick .keys { max-width: none; }
+.play .ad-play { margin: 160px 0 0; padding: 0; max-width: none; }
+@media (min-width: 1640px) {
+  .play { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 160px; align-items: start; }
+  .play .ad-play { margin: 0; position: sticky; top: 24px; }
+}
+
+/* ---------------------------------------------------------------- footer */
+.foot { border-top: 1px solid var(--line); padding: 40px var(--pad) 32px; margin-top: 24px; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; max-width: 1180px; margin: 0 auto; }
+.foot-brand { font: italic 800 30px/1 var(--display); margin: 0 0 8px; }
+.foot-sub { color: var(--muted); font-size: 15px; max-width: 30em; }
+.foot-nav { display: grid; grid-template-columns: repeat(2, auto); gap: 8px 36px; align-content: start; }
+.foot-nav a { color: var(--text); font: 600 16px/1.4 var(--ui); text-decoration: none; }
+.foot-nav a:hover { color: var(--cyan); }
+.foot-legal { max-width: 1180px; margin: 28px auto 0; font-size: 14px; color: var(--muted); }
+
+/* ---------------------------------------------------------------- small screens */
+@media (max-width: 900px) {
+  .row { grid-template-columns: 1fr; }
+  .row:nth-child(even) .row-pic { order: 0; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; gap: 10px; }
+  .bar-nav { margin-left: 0; gap: 4px 18px; }
+  /* a phone gets one picture, the robot and the giant, with the words below it on the night */
+  .hero { display: block; min-height: 0; background: var(--night); }
+  .hero::after { display: none; }
+  .hero-art { position: relative; height: 58vh; min-height: 320px; animation: none; }
+  .hero-art::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(0deg, var(--night) 0%, rgba(5, 13, 18, 0) 38%),
+      linear-gradient(180deg, rgba(5, 13, 18, 0.7) 0%, rgba(5, 13, 18, 0) 30%); }
+  .art-car { display: none; }
+  .art-robot-wrap { clip-path: none; }
+  .art-robot-wrap img { transform: none; object-position: 34% 50%; }
+  .seam-glow { display: none; }
+  .hero-copy { margin-top: -72px; padding-bottom: 44px; }
+  .gallery { grid-template-columns: 1fr; }
+  /* the start panel grows to fit its words; the game itself keeps 16:9 */
+  .frame { aspect-ratio: auto; }
+  .frame.on { aspect-ratio: 16 / 9; }
+  .poster { position: relative; min-height: 320px; }
+  .poster::after { background: linear-gradient(0deg, rgba(5, 13, 18, 0.94) 0%, rgba(5, 13, 18, 0.78) 55%, rgba(5, 13, 18, 0.45) 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art { animation: none; }
+}

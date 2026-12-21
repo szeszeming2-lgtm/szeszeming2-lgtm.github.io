@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /game/
+
+Sitemap: https://szeszeming2-lgtm.github.io/sitemap.xml
