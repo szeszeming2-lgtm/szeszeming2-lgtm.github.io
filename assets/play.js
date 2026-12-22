@@ -1,4 +1,4 @@
-// The Play page: the game loads only when asked (it is about 42 MB), inside a frame that can go
+// The Play page: the game loads only when asked (about 20 MB to download), inside a frame that can go
 // full screen. Keys reach the game once it has focus; the page itself never scrolls under it.
 (function () {
   var frame = document.getElementById("frame");
