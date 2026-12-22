@@ -135,6 +135,7 @@ body:not(.home) .bar { position: relative; border-bottom: 1px solid var(--line);
 
 /* controls table */
 .keys { width: 100%; max-width: 860px; border-collapse: collapse; margin: 18px 0 8px; font-size: 16px; }
+.keys + p { margin-top: 22px; }
 .keys th { font: 700 15px/1.3 var(--ui); color: var(--copper); text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
 .keys td { padding: 9px 12px 9px 0; border-bottom: 1px solid rgba(77, 230, 255, 0.1); vertical-align: top; color: #cfe3ea; }
 .keys td:first-child { color: var(--text); }
