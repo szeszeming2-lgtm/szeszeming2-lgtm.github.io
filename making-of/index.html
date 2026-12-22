@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How TITANSHIFT is made: the folding car, the city and the bugs</title>
+<meta name="description" content="How a car folds into a robot out of the same 64 pieces, how a whole city comes out of one number, how the game fits in a browser, and the bugs that had to be hunted down on the way.">
+<link rel="canonical" href="https://szeszeming2-lgtm.github.io/making-of/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TITANSHIFT">
+<meta property="og:title" content="How TITANSHIFT is made: the folding car, the city and the bugs">
+<meta property="og:description" content="How a car folds into a robot out of the same 64 pieces, how a whole city comes out of one number, how the game fits in a browser, and the bugs that had to be hunted down on the way.">
+<meta property="og:url" content="https://szeszeming2-lgtm.github.io/making-of/">
+<meta property="og:image" content="https://szeszeming2-lgtm.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050d12">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="google-adsense-account" content="ca-pub-2081395862873414">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2081395862873414" crossorigin="anonymous"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<a class="brand" href="/" aria-label="TITANSHIFT home">TITANSHIFT</a>
+<nav class="bar-nav" aria-label="Main">
+<a href="/play/">Play</a>
+<a href="/guide/">How to play</a>
+<a href="/world/" aria-current="true">World</a>
+<a href="/updates/">Updates</a>
+</nav>
+</header>
+<nav class="family" aria-label="World"><div class="family-in">
+<a href="/world/">The world</a>
+<a href="/city/">Nova City map</a>
+<a href="/story/">The story so far</a>
+<a href="/making-of/" aria-current="page">How it's made</a>
+</div></nav>
+<main id="main">
+<header class="page-head">
+<div class="wrap">
+<h1 class="h1">How it's made</h1>
+<p class="lead">The files of this game hold one 3D model and two pictures, and the pictures are its icon and its loading screen. Everything else you see, from the drones to the windows to the water, is built by the game while it runs. This is how that works, and what went wrong on the way.</p>
+</div>
+</header>
+
+<section class="section">
+<div class="wrap prose">
+<h2 class="h2">A car that really folds</h2>
+<p>When Vestige transforms, nothing is swapped and no flash of light hides a trick. The car and the robot are the same 64 pieces, and each piece knows two places: where it belongs in the car and where it belongs on the robot. One number runs from 0 to 1, and every piece follows its own curved path from the first place to the second.</p>
+<figure class="figure"><img src="/img/fold.jpg" alt="Five stages of the transformation side by side: the car, the car tipping up on its tail, the limbs opening, the robot closing up and the finished robot" width="1280" height="360" loading="lazy"><figcaption>The same model at five moments of the fold.</figcaption></figure>
+<p>In the car, the robot lies face down with its head under the bonnet and its feet under the tail. Standing up starts with the bonnet, which opens down the middle, and ends with the head.</p>
+<table class="keys nums fold">
+<caption>Where each part of the car goes, in the order they start to move. The times are seconds from the press of the key.</caption>
+<thead><tr><th scope="col">In the car</th><th scope="col">On the robot</th><th scope="col">When it moves</th></tr></thead>
+<tbody>
+<tr><td>Bonnet</td><td>The chest, in two halves</td><td><span class="run"><i style="left:4%;width:58%"></i></span>0.05 to 0.71</td></tr>
+<tr><td>The robot's body, lying face down</td><td>Stands upright</td><td><span class="run"><i style="left:6%;width:54%"></i></span>0.07 to 0.69</td></tr>
+<tr><td>Middle of the nose</td><td>The stomach</td><td><span class="run"><i style="left:8%;width:56%"></i></span>0.09 to 0.74</td></tr>
+<tr><td>Front corners, with the headlights</td><td>The front of the shoulders</td><td><span class="run"><i style="left:10%;width:62%"></i></span>0.11 to 0.83</td></tr>
+<tr><td>Front wings and wheels</td><td>The outside of the shoulders</td><td><span class="run"><i style="left:12%;width:62%"></i></span>0.14 to 0.85</td></tr>
+<tr><td>Splitter, under the nose</td><td>Out of sight behind the waist</td><td><span class="run"><i style="left:15%;width:55%"></i></span>0.17 to 0.80</td></tr>
+<tr><td>Doors</td><td>Flat against the back, under the roof</td><td><span class="run"><i style="left:15%;width:65%"></i></span>0.17 to 0.92</td></tr>
+<tr><td>Legs, pushed in like a telescope</td><td>Slide out to their full length</td><td><span class="run"><i style="left:15%;width:65%"></i></span>0.17 to 0.92</td></tr>
+<tr><td>Rear window</td><td>The small of the back</td><td><span class="run"><i style="left:16%;width:58%"></i></span>0.18 to 0.85</td></tr>
+<tr><td>Sills</td><td>Front halves on the forearms, rear halves on the shins</td><td><span class="run"><i style="left:18%;width:64%"></i></span>0.21 to 0.94</td></tr>
+<tr><td>Aether core, behind the seats</td><td>The light in the middle of the chest</td><td><span class="run"><i style="left:22%;width:56%"></i></span>0.25 to 0.90</td></tr>
+<tr><td>Arms, inside the doors</td><td>Swing out to the sides</td><td><span class="run"><i style="left:25%;width:58%"></i></span>0.29 to 0.95</td></tr>
+<tr><td>Rear wing</td><td>Splits, one half on each forearm</td><td><span class="run"><i style="left:26%;width:60%"></i></span>0.30 to 0.99</td></tr>
+<tr><td>Fingers, curled up</td><td>Open</td><td><span class="run"><i style="left:50%;width:42%"></i></span>0.57 to 1.06</td></tr>
+<tr><td>Head, sunk into the chest</td><td>Comes up last</td><td><span class="run"><i style="left:55%;width:38%"></i></span>0.63 to 1.07</td></tr>
+</tbody>
+</table>
+<p>That's 41 pieces. The other 23 never move by themselves, because they're bolted to one that does. The roof and the windscreen are fixed to the chest, so when the chest turns over they end up as the robot's back. The tail lights, the engine cover and the rear wheels are part of the shins. The back half of the car was a pair of legs all along.</p>
+<figure class="figure"><img src="/img/parts-car.jpg" alt="The car with its panels pulled apart: bonnet halves, roof, doors, wheels and the frame between them" width="1280" height="720" loading="lazy"><figcaption>The car, pulled apart so you can see between the panels.</figcaption></figure>
+<figure class="figure"><img src="/img/parts-robot.jpg" alt="The robot with the same panels pulled apart, wheels at the shoulders and shins" width="1280" height="720" loading="lazy"><figcaption>The same pieces standing up.</figcaption></figure>
+<p>Because it's one path, it can be played at any speed. The normal fold takes 1.15 seconds. Punching your way out of the car takes 0.45, holding the key for slow motion takes 2.6, and when Vestige is badly damaged it takes 1.6 and shakes. None of them needed an animation of its own. Run the number backwards and the robot becomes a car.</p>
+<p>To the physics, though, a car and a robot are two different things. One is a heavy box on four springs and the other walks on two feet. When you press the key the game puts one exactly where the other was and hands over its speed, which is why you can stand up in the middle of a jump and keep flying. It looks for space above you first. If there isn't any it says so, and you stay a car.</p>
+
+<h2 class="h2">A robot written as a program</h2>
+<p>Vestige is that one 3D model, and nobody sculpted it. It's written down, as about 2,200 lines of Python. Each panel is a formula that answers one question: how far is this point from the surface? A program asks it all through the space around the car, finds the places where the answer is zero, and <a href="https://www.blender.org">Blender</a> turns them into a model. Finished, it has about 320,000 triangles. To make a wheel arch wider, you change a number and run it again.</p>
+<p>The Dominion's machines, your guns and the hammer are simpler. The game puts them together itself when it starts, out of blocks, wedges and drums.</p>
+
+<h2 class="h2">A city out of one number</h2>
+<p>Nova City has 327 buildings, 820 street lamps and 412 trees. A program decides where every one of them goes, how tall it is and what colour, and all its decisions start from the number 20771. A different number would build a different city. The same one always builds this city, down to the last lamp post, and that's why one <a href="/city/">map</a> can be right for everybody.</p>
+<figure class="figure"><img src="/img/city-air.jpg" alt="Nova City from the air at sunset, low blocks around a cluster of towers with the Spire in the middle" width="1280" height="720" loading="lazy"><figcaption>All of this comes out of one five-figure number.</figcaption></figure>
+<p>There's no picture of a wall on any of those walls. For each point of a building, a small program on the graphics card works out whether it's a window, whether somebody left the light on, whether there's a shop on the ground floor, and what colour the neon is.</p>
+<p>The cars in the streets are sums as well. Where each one is depends on its loop, its speed and the time, and nothing else, until you hit it. Then the physics takes over and it's a wreck like any other. The rivals in the race work the same way, so <a href="/race/">their times</a> never change.</p>
+
+<h2 class="h2">Fitting into a browser</h2>
+<p>The browser edition is built from the same code as the desktop one, with lighter graphics. It's about 20&nbsp;MB to download. Half of that is the engine, and nearly all the rest is Vestige.</p>
+<p>The hard part was a freeze. A browser prepares each material the first time it has to draw it, so the first shot of the first fight stopped the picture for almost half a second. Now the game draws everything once while you're still looking at the loading picture: every enemy, every weapon, every explosion and six views of the city, all hidden behind it and then thrown away. On the Apple M5 it was measured on, the longest pause in a first fight went from 792 milliseconds to 14. The scenes of the opening haven't had this treatment yet, so you may still see it hesitate there.</p>
+
+<h2 class="h2">Robots play it first</h2>
+<p>Before a new version goes online, the game plays itself. Automatic players race the circuit, fight every machine, walk into holes on purpose, fall in the bay, change the controls, and check what happened each time. At the last count they checked 434 things in the game on its own, 267 more inside a real browser, and 19 about the mouse wheel alone.</p>
+<p>They did the measuring for the guides on this site too. Two tips were already written when a test proved them wrong: that you can easily run round behind a Bulwark, and that a fast car can swerve out of a Harrier's way at the last moment. The machines won, and the tips were rewritten.</p>
+
+<h2 class="h2">Bugs worth remembering</h2>
+<ul>
+<li><strong>The drone that gave lifts.</strong> Vestige came down on top of a Stinger. The game took it for a moving floor, and the drone flew off with a five-metre robot standing on its back.</li>
+<li><strong>The enemy at 180.000005 degrees.</strong> The hammer's shockwave hits everything up to 180 degrees either side of you, which should be all the way round. In a browser, a machine exactly behind you came out a hair over 180, and it was left standing.</li>
+<li><strong>The wheel of fortune.</strong> A mouse wheel sends one step at a time. A laptop's trackpad sends dozens of tiny ones, so one swipe spun through all six weapons and stopped wherever it liked.</li>
+<li><strong>Sparks that never went home.</strong> Every burst of sparks stayed in the city after it had burnt out, invisible and still being counted. The longer you fought, the more of them there were.</li>
+<li><strong>The wooden army.</strong> The Dominion's armour first had fine tool marks in its metal. At sunset it looked exactly like planks, so now it's cast.</li>
+</ul>
+<p>There are more waiting, certainly. If you find one, <a href="/about/">the about page</a> says where to report it, and lists the engine, the physics and the typefaces the game is built with.</p>
+</div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+<div class="foot-in">
+<div>
+<p class="foot-brand">TITANSHIFT</p>
+<p class="foot-sub">Rise of the Forgotten. An original game you can play free in your browser.</p>
+</div>
+<nav class="foot-nav" aria-label="Site">
+<div><p class="foot-head">Play</p>
+<a href="/play/">Play the game</a>
+<a href="/guide/">How to play</a>
+<a href="/weapons/">Weapons</a>
+<a href="/enemies/">Enemies</a>
+<a href="/race/">The race</a>
+<a href="/faq/">Questions</a>
+</div>
+<div><p class="foot-head">The world</p>
+<a href="/world/">The world</a>
+<a href="/city/">Nova City map</a>
+<a href="/story/">The story so far</a>
+<a href="/making-of/">How it's made</a>
+</div>
+<div><p class="foot-head">This site</p>
+<a href="/updates/">Updates</a>
+<a href="/about/">About</a>
+<a href="/privacy/">Privacy</a>
+</div>
+</nav>
+</div>
+<p class="foot-legal">&copy; 2026 TITANSHIFT. Made with the Godot Engine.</p>
+</footer>
+</body>
+</html>

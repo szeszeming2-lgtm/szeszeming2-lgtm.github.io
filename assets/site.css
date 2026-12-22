@@ -51,8 +51,15 @@ body:not(.home) .bar { position: relative; border-bottom: 1px solid var(--line);
 .bar-nav a { font: 600 16px/1 var(--ui); color: var(--text); text-decoration: none; padding: 6px 0;
   border-bottom: 2px solid transparent; }
 .bar-nav a:hover { color: #fff; border-color: rgba(77, 230, 255, 0.5); }
-.bar-nav a[aria-current="page"] { border-color: var(--cyan); }
+.bar-nav a[aria-current] { border-color: var(--cyan); }
 .bar-nav a[href="/play/"] { color: var(--cyan); }
+
+/* the pages behind "How to play" and "World" */
+.family { padding: 0 var(--pad); background: var(--glass); border-bottom: 1px solid var(--line); }
+.family-in { display: flex; flex-wrap: wrap; gap: 0 26px; max-width: 1180px; margin: 0 auto; padding: 7px 0; }
+.family a { font: 600 16px/1 var(--ui); color: var(--muted); text-decoration: none; padding: 9px 0 7px; border-bottom: 2px solid transparent; }
+.family a:hover { color: var(--text); }
+.family a[aria-current] { color: var(--text); border-color: var(--copper); }
 
 /* ---------------------------------------------------------------- buttons */
 .btn { display: inline-block; font: 700 19px/1 var(--ui); letter-spacing: 0.02em; text-decoration: none;
@@ -141,6 +148,101 @@ kbd { font: 600 14px/1 var(--ui); color: var(--cyan); padding: 3px 7px 2px; bord
 .figure img { border-radius: 3px; border: 1px solid var(--line); }
 .figure figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
 
+/* a line somebody says in the game */
+.said { margin: 20px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--copper); max-width: 36em; }
+.prose .said p { margin: 0; font: 600 21px/1.4 var(--ui); color: var(--text); }
+.said cite { display: block; margin-top: 2px; font: 600 15px/1.4 var(--ui); font-style: normal; color: var(--copper); }
+
+/* tables of numbers: the figures line up, and the row under the pointer is easy to follow */
+.nums { font-variant-numeric: tabular-nums; }
+.nums td:not(:first-child), .nums th:not(:first-child) { padding-left: 14px; }
+.nums tbody tr:hover td { background: rgba(77, 230, 255, 0.06); }
+.nums .best { color: #fff; font-weight: 700; }
+/* columns of figures only: the decimal points line up */
+.splits { max-width: 620px; }
+.splits td:not(:first-child), .splits th:not(:first-child) { text-align: right; }
+.splits td { color: #a9c1cb; }
+.keys td small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+.keys caption { text-align: left; font: 600 16px/1.4 var(--ui); color: var(--text); padding-bottom: 6px; }
+
+/* bars in a table: one opening, eight ways to use it */
+.bars td { vertical-align: middle; padding-top: 7px; padding-bottom: 7px; }
+.bars .bar-cell { width: 58%; }
+.bars .bar-row { display: flex; align-items: center; gap: 10px; }
+.bars .bar-row i { flex: none; height: 14px; width: calc((100% - 62px) * var(--v)); background: #1c93ae; border-radius: 0 4px 4px 0; }
+.bars tr:hover .bar-row i { background: #35b6d3; }
+
+/* the fold: when each part moves, on a track as long as the whole transformation (make_fold.py) */
+.fold td { vertical-align: middle; }
+.fold td:last-child, .fold th:last-child { width: 38%; }
+.fold td:last-child { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.fold .run { display: block; position: relative; height: 10px; margin-bottom: 5px; border-radius: 3px; background: rgba(77, 230, 255, 0.09); }
+.fold .run i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #1c93ae; }
+.fold tr:hover .run i { background: #35b6d3; }
+
+/* ---------------------------------------------------------------- the maps, drawn by make_map.py */
+.map-box { margin: 24px 0 10px; max-width: 980px; }
+.map { display: block; width: 100%; height: auto; background: #04121a; border: 1px solid var(--line); border-radius: 3px; }
+.prose > .map-hint { display: none; margin: 0 0 12px; font-size: 15px; color: var(--muted); }
+.m-land { fill: #0b1b21; }
+.m-hill { fill: none; stroke: #1b333c; stroke-width: 2; }
+.m-street { fill: #1a2c34; }
+.m-block { fill: #0d1d24; }
+.m-park { fill: #15352b; }
+.m-b0 { fill: #2f5a69; }
+.m-b1 { fill: #3f7486; }
+.m-b2 { fill: #5693a8; }
+.m-b3 { fill: #7fbacd; }
+.m-b4 { fill: #c4f1fb; }
+.m-tree { stroke: #6f8b52; stroke-width: 7; stroke-linecap: round; }
+.m-crate { stroke: #a8673a; stroke-width: 7; stroke-linecap: square; }
+.m-wall { fill: none; stroke: #45636f; stroke-width: 5; }
+.m-road { fill: none; stroke: #1a2c34; stroke-width: 20; }
+.m-ramp { fill: none; stroke: #4c6f7c; stroke-width: 18; stroke-dasharray: 6 6; }
+.m-sky { fill: none; stroke: #6d94a2; stroke-width: 20; }
+.m-route-under { fill: none; stroke: #050d12; stroke-width: 13; stroke-linejoin: round; opacity: 0.75; }
+.m-route { fill: none; stroke: var(--copper); stroke-width: 6; stroke-linejoin: round; }
+.m-way { fill: none; stroke: var(--text); stroke-width: 5; stroke-dasharray: 1 13; stroke-linecap: round; }
+.m-arrow { fill: var(--copper); stroke: #050d12; stroke-width: 4; paint-order: stroke; }
+.m-kick { fill: #ffd28a; }
+.m-name { font: 600 25px var(--ui); fill: #a9c4cf; paint-order: stroke; stroke: rgba(4, 14, 20, 0.85); stroke-width: 7px; stroke-linejoin: round; }
+.m-place { fill: var(--text); }
+.m-mid { text-anchor: middle; }
+.m-scale path { fill: none; stroke: #7f9aa6; stroke-width: 3; }
+.m-scale .m-north { fill: #7f9aa6; stroke: none; }
+.m-scale text { font: 600 22px var(--ui); fill: #7f9aa6; text-anchor: middle; }
+.pin text { font: 700 26px var(--ui); text-anchor: middle; dominant-baseline: central; fill: #04121a; }
+.pin circle { fill: var(--cyan); stroke: #04121a; stroke-width: 4; }
+.pin rect { fill: #ff6a4d; stroke: #04121a; stroke-width: 4; }
+.pin-gate circle { fill: var(--copper); }
+.pin-start circle { fill: var(--text); }
+a.pin { text-decoration: none; cursor: pointer; }
+a.pin:hover circle, a.pin:hover rect { stroke: #fff; }
+a.pin:focus-visible { outline: none; }
+a.pin:focus-visible circle, a.pin:focus-visible rect { stroke: #fff; stroke-width: 7; }
+
+/* the key under a map, and the same marks beside the headings they belong to */
+.prose > .key { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0 0 18px; padding: 0; list-style: none; max-width: 980px; }
+.key li { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 15px; color: var(--muted); }
+.key .line { width: 26px; height: 4px; border-radius: 2px; background: var(--copper); }
+.key .line-sky { background: #6d94a2; height: 7px; }
+.key .line-way { height: 0; border-radius: 0; background: none; border-top: 4px dotted var(--text); }
+.mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cyan); color: #04121a;
+  font: 700 16px/1 var(--ui); }
+.mark-squad { border-radius: 3px; background: none; position: relative; z-index: 0; }
+.mark-squad::before { content: ""; position: absolute; inset: 3px; z-index: -1; background: #ff6a4d; border-radius: 3px; transform: rotate(45deg); }
+.mark-gate { background: var(--copper); }
+.squad { display: inline-flex; align-items: flex-start; gap: 10px; }
+.squad .mark { flex: none; margin-top: -2px; }
+.h3 .mark { margin-right: 10px; vertical-align: 2px; }
+.shades { display: inline-flex; gap: 2px; }
+.shades i { width: 16px; height: 14px; }
+.s0 { background: #2f5a69; }
+.s1 { background: #3f7486; }
+.s2 { background: #5693a8; }
+.s3 { background: #7fbacd; }
+.s4 { background: #c4f1fb; }
+
 /* page heads (inner pages) */
 .page-head { padding: clamp(48px, 7vw, 88px) var(--pad) 8px; }
 .page-head + .section { padding-top: clamp(24px, 3vw, 40px); }
@@ -189,7 +291,9 @@ kbd { font: 600 14px/1 var(--ui); color: var(--cyan); padding: 3px 7px 2px; bord
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; max-width: 1180px; margin: 0 auto; }
 .foot-brand { font: italic 800 30px/1 var(--display); margin: 0 0 8px; }
 .foot-sub { color: var(--muted); font-size: 15px; max-width: 30em; }
-.foot-nav { display: grid; grid-template-columns: repeat(2, auto); gap: 8px 36px; align-content: start; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 28px clamp(32px, 5vw, 64px); }
+.foot-nav div { display: grid; gap: 8px; align-content: start; }
+.foot-head { font: 700 16px/1.4 var(--ui); color: var(--copper); margin: 0; }
 .foot-nav a { color: var(--text); font: 600 16px/1.4 var(--ui); text-decoration: none; }
 .foot-nav a:hover { color: var(--cyan); }
 .foot-legal { max-width: 1180px; margin: 28px auto 0; font-size: 14px; color: var(--muted); }
@@ -203,6 +307,16 @@ kbd { font: 600 14px/1 var(--ui); color: var(--cyan); padding: 3px 7px 2px; bord
 @media (max-width: 760px) {
   .bar { flex-wrap: wrap; gap: 10px; }
   .bar-nav { margin-left: 0; gap: 4px 18px; }
+  .family-in { gap: 0 20px; }
+  .keys { font-size: 15px; }
+  .nums td:not(:first-child), .nums th:not(:first-child) { padding-left: 8px; }
+  .bars .bar-cell { width: 50%; }
+  .nums td, .nums th { padding-right: 4px; }
+  .hits { font-size: 14px; }
+  /* shrunk to a phone's width the map can't be read, so it stays large and slides sideways */
+  .map-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 3px; }
+  .map { width: 780px; border: 0; }
+  .prose > .map-hint { display: block; }
   /* a phone gets one picture, the robot and the giant, with the words below it on the night */
   .hero { display: block; min-height: 0; background: var(--night); }
   .hero::after { display: none; }

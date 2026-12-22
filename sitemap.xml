@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://szeszeming2-lgtm.github.io/about/</loc></url>
+  <url><loc>https://szeszeming2-lgtm.github.io/city/</loc></url>
+  <url><loc>https://szeszeming2-lgtm.github.io/enemies/</loc></url>
+  <url><loc>https://szeszeming2-lgtm.github.io/faq/</loc></url>
   <url><loc>https://szeszeming2-lgtm.github.io/guide/</loc></url>
   <url><loc>https://szeszeming2-lgtm.github.io/</loc></url>
+  <url><loc>https://szeszeming2-lgtm.github.io/making-of/</loc></url>
   <url><loc>https://szeszeming2-lgtm.github.io/play/</loc></url>
   <url><loc>https://szeszeming2-lgtm.github.io/privacy/</loc></url>
+  <url><loc>https://szeszeming2-lgtm.github.io/race/</loc></url>
+  <url><loc>https://szeszeming2-lgtm.github.io/story/</loc></url>
   <url><loc>https://szeszeming2-lgtm.github.io/updates/</loc></url>
+  <url><loc>https://szeszeming2-lgtm.github.io/weapons/</loc></url>
   <url><loc>https://szeszeming2-lgtm.github.io/world/</loc></url>
 </urlset>
